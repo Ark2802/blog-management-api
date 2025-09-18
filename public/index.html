@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Management UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body
+    class="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-100"
+  >
+    <div
+      class="max-w-2xl mx-auto my-12 bg-white/90 p-8 rounded-2xl shadow-2xl border border-blue-100"
+    >
+      <h1
+        class="text-4xl font-extrabold text-center mb-8 text-blue-700 tracking-tight drop-shadow"
+      >
+        Blog Management
+      </h1>
+      <form
+        id="blogForm"
+        enctype="multipart/form-data"
+        class="flex flex-col gap-4 mb-10 bg-blue-50/60 p-6 rounded-xl shadow"
+      >
+        <input
+          type="text"
+          id="title"
+          name="title"
+          placeholder="Title"
+          required
+          class="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <textarea
+          id="content"
+          name="content"
+          placeholder="Content"
+          required
+          class="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+        ></textarea>
+        <input
+          type="file"
+          id="image"
+          name="image"
+          accept="image/*"
+          class="mb-2"
+        />
+        <button
+          type="submit"
+          class="bg-gradient-to-r from-blue-600 to-purple-500 hover:from-blue-700 hover:to-purple-600 text-white font-bold py-2 rounded-lg shadow transition text-lg"
+        >
+          <span class="inline-block align-middle mr-2">➕</span> Create Blog
+        </button>
+      </form>
+      <div class="flex gap-2 mb-8">
+        <input
+          type="text"
+          id="searchInput"
+          placeholder="Search by title..."
+          class="flex-1 px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+        />
+        <button
+          id="searchBtn"
+          class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded transition"
+        >
+          Search
+        </button>
+      </div>
+      <h2 class="text-2xl font-bold text-center mb-6 text-purple-700">
+        All Blogs
+      </h2>
+      <div id="blogs"></div>
+      <div id="pagination" class="text-center my-6"></div>
+      <div id="message" class="text-center text-lg font-semibold"></div>
+      <!-- Single Blog Modal -->
+      <div
+        id="modal"
+        class="fixed z-50 left-0 top-0 w-full h-full bg-black bg-opacity-40 hidden animate-fadeIn"
+      >
+        <div
+          class="bg-white mt-24 mx-auto p-8 rounded-2xl shadow-2xl max-w-md relative border border-blue-100 animate-fadeIn"
+        >
+          <span
+            class="absolute top-2 right-4 text-3xl font-extrabold text-gray-400 hover:text-blue-700 cursor-pointer transition"
+            id="closeModal"
+            >&times;</span
+          >
+          <div id="modalBody"></div>
+        </div>
+      </div>
+      <!-- Edit Blog Modal -->
+      <div
+        id="editModal"
+        class="fixed z-50 left-0 top-0 w-full h-full bg-black bg-opacity-40 hidden animate-fadeIn"
+      >
+        <div
+          class="bg-white mt-24 mx-auto p-8 rounded-2xl shadow-2xl max-w-md relative border border-blue-100 animate-fadeIn"
+        >
+          <span
+            class="absolute top-2 right-4 text-3xl font-extrabold text-gray-400 hover:text-blue-700 cursor-pointer transition"
+            id="closeEditModal"
+            >&times;</span
+          >
+          <h3 class="text-xl font-bold mb-4 text-blue-700">Edit Blog</h3>
+          <form
+            id="editBlogForm"
+            enctype="multipart/form-data"
+            class="flex flex-col gap-4"
+          >
+            <input type="hidden" id="editId" name="id" />
+            <input
+              type="text"
+              id="editTitle"
+              name="title"
+              placeholder="Title"
+              required
+              class="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+            />
+            <textarea
+              id="editContent"
+              name="content"
+              placeholder="Content"
+              required
+              class="px-3 py-2 border border-gray-300 rounded focus:outline-none focus:ring-2 focus:ring-blue-400"
+            ></textarea>
+            <input
+              type="file"
+              id="editImage"
+              name="image"
+              accept="image/*"
+              class="mb-2"
+            />
+            <button
+              type="submit"
+              class="bg-gradient-to-r from-yellow-400 to-yellow-300 hover:from-yellow-500 hover:to-yellow-400 text-black font-bold py-2 rounded-lg shadow transition text-lg"
+            >
+              <span class="inline-block align-middle mr-2">✏️</span> Update Blog
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+    <style>
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      .animate-fadeIn {
+        animation: fadeIn 0.3s;
+      }
+    </style>
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "blogs": [
+    {
+      "id": 1,
+      "title": "First Blog",
+      "content": "This is the content of the first blog post.",
+      "image": "/uploads/blog1.webp"
+    },
+    {
+      "id": 2,
+      "title": "Second Blog Post",
+      "content": "This is the content of the second blog post.",
+      "image": ""
+    },
+    {
+      "id": 3,
+      "title": "Third Blog Post",
+      "content": "This is the content of the third blog post.",
+      "image": ""
+    },
+    {
+      "title": "fourth",
+      "content": "fourth",
+      "id": 4
+    }
+  ]
+}
